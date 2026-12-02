@@ -116,5 +116,3 @@ h1,h2,h3{margin:0;text-wrap:balance;font-family:Sora,Inter,sans-serif}
 .hero p.elsewhere{display:flex;flex-wrap:wrap;gap:6px 22px;margin:6px 0 0;font-size:15px}
 .hero .elsewhere a{color:#c4d6ec;text-decoration:none;border-bottom:1px solid #4a6a95;padding:6px 0}
 .hero .elsewhere a:hover{color:#fff;border-color:var(--s)}
-.trace span{position:absolute;left:max(5vw,18px);font-size:12px;color:#7fa3cf;background:var(--n);padding:0 6px 0 0}
-.trace .tl1{top:4px}.trace .tl2{top:58%}

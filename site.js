@@ -4,10 +4,10 @@
   var tr=document.getElementById('trace');
   if(tr){
     // Respiration: 16 breaths/min (3.75 s), inspiration:expiration = 1:3.
-    var RR=16, T=60/RR, Ti=T/4, Te=T-Ti, K=4;
+    var RR=16, T=60/RR, Ti=T/4, Te=T-Ti;
     var vol=function(t){var s=((t%T)+T)%T;
       if(s<Ti) return (1-Math.cos(Math.PI*s/Ti))/2;
-      var u=(s-Ti)/Te; return (Math.exp(-K*u)-Math.exp(-K))/(1-Math.exp(-K));};
+      var u=(s-Ti)/Te; return (1-u)*(1-u)*(1-u)*(1+3*u);};  // smooth peak, passive decay
     // ECG with respiratory sinus arrhythmia: heart rate rises on inspiration and
     // falls on expiration. 4 beats per breath (mean 64 bpm).
     var BEATS=4, A=0.12, N=600, dt=T/N, meanV=0;
@@ -29,7 +29,7 @@
         a+=(t?'L':'M')+x+','+(H*.52-vol(t)*H*.36).toFixed(1);
         e+=(t?'L':'M')+x+','+(H*.86-ecg(t)*H*.26).toFixed(1);}
       tr.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none"><style>@keyframes slide{to{transform:translateX(-'+W+'px)}}@media (prefers-reduced-motion:no-preference){.trace g{animation:slide '+WIN+'s linear infinite}}</style><g><path d="'+a+'" stroke="#8fc4ff" stroke-width="2.5" opacity=".9"/><path d="'+e+'" stroke="#4d8fe8" stroke-width="1.8"/></g></svg>'
-        +'<span class="tl1">Respiration · 16 breaths/min · I:E 1:3</span><span class="tl2">ECG · respiratory sinus arrhythmia</span>';
+        ;
     };
     var traceObserver=new ResizeObserver(draw);traceObserver.observe(tr);
   }
