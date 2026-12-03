@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="35%" r="70%"><stop offset="0" stop-color="#1b3f73"/><stop offset="1" stop-color="#0b1f3a"/></radialGradient>
+    <linearGradient id="fan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fc4ff" stop-opacity=".55"/><stop offset="1" stop-color="#8fc4ff" stop-opacity=".08"/></linearGradient>
+    <linearGradient id="lung" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe6ff" stop-opacity=".9"/><stop offset="1" stop-color="#8fc4ff" stop-opacity=".35"/></linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#glow)"/>
+  <!-- chest X-ray: small rib cage with lungs -->
+  <g transform="translate(215 250)">
+    <rect x="-150" y="-175" width="300" height="300" rx="26" fill="#06162b" stroke="#2a4f82" stroke-width="2"/>
+    <path d="M-12 -120 C-60 -118 -100 -70 -104 0 C-106 50 -80 80 -40 80 C-20 80 -12 60 -12 30 Z" fill="url(#lung)"/>
+    <path d="M12 -120 C60 -118 100 -70 104 0 C106 50 80 80 40 80 C20 80 12 60 12 30 Z" fill="url(#lung)"/>
+    <path d="M0 -150 V90" stroke="#cfe6ff" stroke-opacity=".5" stroke-width="10" stroke-linecap="round"/>
+    <g fill="none" stroke="#cfe6ff" stroke-opacity=".28" stroke-width="5" stroke-linecap="round">
+      <path d="M-8 -95 C-50 -100 -90 -80 -112 -50"/><path d="M8 -95 C50 -100 90 -80 112 -50"/>
+      <path d="M-8 -60 C-55 -65 -98 -45 -118 -12"/><path d="M8 -60 C55 -65 98 -45 118 -12"/>
+      <path d="M-8 -25 C-55 -30 -98 -10 -116 25"/><path d="M8 -25 C55 -30 98 -10 116 25"/>
+    </g>
+  </g>
+  <!-- echocardiogram sector with heart -->
+  <g transform="translate(575 95)">
+    <path d="M0 0 L-150 255 A295 295 0 0 0 150 255 Z" fill="url(#fan)" stroke="#8fc4ff" stroke-opacity=".6" stroke-width="2"/>
+    <path d="M0 0 L-150 255 A295 295 0 0 0 150 255 Z" fill="none" stroke="#0b1f3a" stroke-opacity=".25" stroke-width="1" stroke-dasharray="2 9"/>
+    <path d="M0 215 C-70 165 -85 115 -55 95 C-30 80 -8 95 0 115 C8 95 30 80 55 95 C85 115 70 165 0 215 Z" fill="#0b1f3a" fill-opacity=".55" stroke="#e6f2ff" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M0 118 V200" stroke="#e6f2ff" stroke-opacity=".7" stroke-width="3"/>
+  </g>
+  <!-- NICU respiratory waveform with an apnea pause -->
+  <path d="M0 520 C25 470 45 470 70 520 S115 570 140 520 S185 470 210 520 S255 570 280 520 S325 470 350 520 L530 520 C555 470 575 470 600 520 S645 570 670 520 S715 470 740 520 S785 570 810 520" fill="none" stroke="#8fc4ff" stroke-width="5" stroke-linecap="round"/>
+  <rect x="372" y="488" width="136" height="64" rx="8" fill="#8fc4ff" fill-opacity=".12" stroke="#8fc4ff" stroke-opacity=".5" stroke-dasharray="6 6"/>
+</svg>
